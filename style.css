@@ -1,0 +1,131 @@
+* { margin: 0; padding: 0; box-box: border-box; font-family: 'Proxima Nova', -apple-system, sans-serif; }
+body { background-color: #ebebeb; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 10px; }
+
+/* Header */
+.header { background-color: #ffe600; padding: 8px 0; border-bottom: 1px solid #ddd; }
+.nav-top { display: flex; align-items: center; gap: 30px; margin-bottom: 10px; }
+.logo { height: 150px; }
+
+.search-box { flex: 1; display: flex; background: white; border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+.search-box input { flex: 1; border: none; padding: 10px 15px; outline: none; font-size: 16px; }
+.search-box button { border: none; background: white; padding: 10px; border-left: 1px solid #eee; cursor: pointer; }
+.nav-bottom { display: flex; justify-content: space-between; font-size: 13px; align-items: center; }
+.location { color: #333; font-size: 12px; }
+.location span { display: block; font-size: 14px; }
+.nav-links, .user-links { display: flex; list-style: none; gap: 15px; color: rgba(51, 51, 51, 0.6); }
+
+/* Banner */
+.banner { background: linear-gradient(90deg, #fff159, #ffe600); border-radius: 6px; margin: 20px 0; 
+          display: flex; align-items: center; justify-content: space-between; padding: 40px; overflow: hidden; }
+.banner-text h1 { font-size: 32px; font-weight: 800; color: #333; }
+.banner-img img { width: 300px;}
+
+/* Grid e Cards */
+.section-title { margin-bottom: 20px; font-size: 24px; color: #666; font-weight: 300; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+
+.card { background: white; border-radius: 4px; overflow: hidden; transition: 0.2s; cursor: pointer; border-bottom: 1px solid #ddd; }
+.card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.1); transform: translateY(-2px); }
+.card img { width: 100%; height: 200px; object-fit: contain; padding: 10px; }
+.card-info { padding: 15px; border-top: 1px solid #eee; }
+.card-price { font-size: 24px; color: #333; font-weight: 400; margin: 5px 0; }
+.card-title { font-size: 14px; color: #333; margin-bottom: 5px; height: 32px; overflow: hidden; }
+.full-tag { color: #00a650; font-style: italic; font-weight: bold; font-size: 12px; display: flex; align-items: center; gap: 4px; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .nav-links, .header-right { display: none; }
+    .banner { flex-direction: column; text-align: center; }
+}
+.cat-link {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.cat-link:hover {
+    color: #3483fa; /* Azul padrão do Mercado Livre */
+}
+.cat-link.active {
+    font-weight: bold;
+    color: #333;
+}
+.btn-add {
+    width: 100%;
+    background-color: #3483fa;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-add:hover {
+    background-color: #2968c8;
+}
+
+/* Estilo básico para um alerta de resumo (opcional) */
+.cart-total-info {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-left: 5px solid #3483fa;
+    z-index: 1000;
+}
+/* Estilos do Modal */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0; top: 0; width: 100%; height: 100%; 
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 8px;
+}
+
+.close { float: right; font-size: 28px; cursor: pointer; }
+
+/* Itens dentro do carrinho */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item img { width: 50px; height: 50px; object-fit: contain; }
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #3483fa;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.cart-resume { margin-top: 20px; text-align: right; }
+
+.btn-checkout {
+    background-color: #00a650;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
